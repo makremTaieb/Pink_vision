@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  patient-service-db:
+    image: postgres:15-alpine
+    container_name: patient-service-db
+    environment:
+      POSTGRES_USER: health_user
+      POSTGRES_PASSWORD: health_password
+      POSTGRES_DB: patient_db
+    ports:
+      - "5432:5432" # Exposed for debugging, in prod internal only
+    volumes:
+      - patient_db_data:/var/lib/postgresql/data
+    networks:
+      - health-network
+
+  patient-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: patient-service
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=patient-service-db;Database=patient_db;Username=health_user;Password=health_password
+      - Authentication__JwtBearer__SecretKey=REPLACE_WITH_YOUR_SUPABASE_JWT_SECRET_MIN_32_CHARS
+      - Authentication__JwtBearer__Issuer=https://cvwklm...supabase.co/auth/v1
+    ports:
+      - "5001:8080"
+    depends_on:
+      - patient-service-db
+    networks:
+      - health-network
+
+networks:
+  health-network:
+    driver: bridge
+
+volumes:
+  patient_db_data:

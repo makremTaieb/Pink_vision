@@ -1,0 +1,37 @@
+services:
+  medical-record-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medical-record-service
+    ports:
+      - "5002:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=medical-record-db;Port=5432;Database=medical_record_db;Username=health_user;Password=health_password;
+      - Authentication__JwtBearer__SecretKey=REPLACE_WITH_YOUR_SUPABASE_JWT_SECRET_MIN_32_CHARS
+      - ASPNETCORE_ENVIRONMENT=Production
+    depends_on:
+      - medical-record-db
+    networks:
+      - health-network
+
+  medical-record-db:
+    image: postgres:15-alpine
+    container_name: medical-record-db
+    environment:
+      - POSTGRES_USER=health_user
+      - POSTGRES_PASSWORD=health_password
+      - POSTGRES_DB=medical_record_db
+    ports:
+      - "5433:5432" # Different host port than Patient Service (5432)
+    volumes:
+      - medical_record_db_data:/var/lib/postgresql/data
+    networks:
+      - health-network
+
+networks:
+  health-network:
+    driver: bridge
+
+volumes:
+  medical_record_db_data:

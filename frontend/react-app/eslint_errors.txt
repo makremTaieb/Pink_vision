@@ -1,0 +1,29 @@
+(node:28532) ExperimentalWarning: CommonJS module C:\Program Files\nodejs\node_modules\npm\node_modules\debug\src\node.js is loading ES Module C:\Program Files\nodejs\node_modules\npm\node_modules\supports-color\index.js using require().
+Support for loading ES Module in require() is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+C:\Users\chedi\Desktop\healthAnti\health\e-health-platform\frontend\react-app\src\pages\appointments\Appointments.tsx
+    6:5   error  'User' is defined but never used                     @typescript-eslint/no-unused-vars
+   32:12  error  'isModalOpen' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   32:25  error  'setIsModalOpen' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  210:63  error  Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
+
+C:\Users\chedi\Desktop\healthAnti\health\e-health-platform\frontend\react-app\src\pages\auth\Login.tsx
+  47:18  error  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\chedi\Desktop\healthAnti\health\e-health-platform\frontend\react-app\src\pages\dashboard\Dashboard.tsx
+   1:10  error  'useState' is defined but never used                       @typescript-eslint/no-unused-vars
+  10:5   error  'Clock' is defined but never used                          @typescript-eslint/no-unused-vars
+  30:11  error  'upcomingAppointments' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\chedi\Desktop\healthAnti\health\e-health-platform\frontend\react-app\src\pages\medical-records\MedicalRecords.tsx
+  123:59  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\chedi\Desktop\healthAnti\health\e-health-platform\frontend\react-app\src\pages\medical\UploadMammography.tsx
+  59:18  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\chedi\Desktop\healthAnti\health\e-health-platform\frontend\react-app\src\pages\notifications\Notifications.tsx
+  217:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 11 problems (11 errors, 0 warnings)
+
