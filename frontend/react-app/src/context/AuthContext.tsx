@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
-import type { User, LoginRequest, AuthResponse } from '../types';
+import type { User, LoginRequest, AuthResponse, RegisterRequest } from '../types';
 import apiClient from '../services/apiClient';
 
 interface AuthContextType {
@@ -8,6 +8,7 @@ interface AuthContextType {
     token: string | null;
     isAuthenticated: boolean;
     login: (data: LoginRequest) => Promise<void>;
+    register: (data: RegisterRequest) => Promise<void>;
     logout: () => void;
     loading: boolean;
 }
@@ -78,6 +79,21 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         }
     };
 
+    const register = async (data: RegisterRequest) => {
+        try {
+            const response = await apiClient.post<AuthResponse>('/auth/register', data);
+            const { token, user } = response.data;
+
+            localStorage.setItem('token', token);
+            localStorage.setItem('user', JSON.stringify(user));
+            setToken(token);
+            setUser(user);
+        } catch (error) {
+            console.error("Registration failed", error);
+            throw error;
+        }
+    };
+
     const logout = () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
@@ -86,7 +102,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     };
 
     return (
-        <AuthContext.Provider value={{ user, token, isAuthenticated: !!token, login, logout, loading }}>
+        <AuthContext.Provider value={{ user, token, isAuthenticated: !!token, login, register, logout, loading }}>
             {children}
         </AuthContext.Provider>
     );

@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: pinkvision-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: AuthService.API/Dockerfile
+    container_name: auth-service
+    environment:
+      - ConnectionStrings__MongoDb=mongodb://mongodb:27017
+      - DatabaseName=PinkVision_Auth
+    ports:
+      - "5000:8080"
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo-data:

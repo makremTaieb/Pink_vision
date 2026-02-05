@@ -15,7 +15,7 @@ export default function Login() {
     const [success, setSuccess] = useState('');
     const [isLoading, setIsLoading] = useState(false);
 
-    const { login } = useAuth();
+    const { login, register } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -28,16 +28,20 @@ export default function Login() {
         setIsLoading(true);
 
         if (isRegister) {
-            // Mock Registration
-            setTimeout(() => {
-                if (role === 'Doctor') {
-                    setSuccess('Votre compte médecin a été créé. Un administrateur doit vérifier vos informations avant activation.');
-                } else {
-                    setSuccess('Votre compte patient a été créé avec succès. Vous pouvez maintenant vous connecter.');
-                    setIsRegister(false);
-                }
+            try {
+                await register({ 
+                    email, 
+                    password, 
+                    fullName, 
+                    role 
+                });
+                setSuccess('Votre compte a été créé avec succès. Vous pouvez maintenant vous connecter.');
+                setIsRegister(false);
                 setIsLoading(false);
-            }, 1500);
+            } catch (err: any) {
+                setError(err.response?.data?.message || 'Erreur lors de l\'inscription');
+                setIsLoading(false);
+            }
             return;
         }
 
