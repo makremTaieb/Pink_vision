@@ -32,10 +32,11 @@ export default function Sidebar() {
             external: true
         },
         {
-            path: '/chatbot',
+            path: 'http://localhost:3000',
             icon: MessageSquare,
             label: 'Assistant Chatbot AI',
-            roles: ['Patient']
+            roles: ['Doctor', 'Patient'],
+            external: true
         },
     ];
 

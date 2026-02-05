@@ -60,18 +60,33 @@ export default function Dashboard() {
                         </p>
                     </div>
 
-                    <Button
-                        variant="primary"
-                        size="lg"
-                        onClick={() => window.open('http://localhost:8501', '_blank')}
-                        style={{
-                            background: 'linear-gradient(135deg, var(--secondary-600), var(--secondary-700))',
-                            boxShadow: 'var(--shadow-md)'
-                        }}
-                    >
-                        <Activity size={20} style={{ marginRight: 'var(--space-2)' }} />
-                        Application Prédictive
-                    </Button>
+                    <div className="flex gap-4">
+                        <Button
+                            variant="primary"
+                            size="lg"
+                            onClick={() => window.open('http://localhost:8501', '_blank')}
+                            style={{
+                                background: 'linear-gradient(135deg, var(--secondary-600), var(--secondary-700))',
+                                boxShadow: 'var(--shadow-md)'
+                            }}
+                        >
+                            <Activity size={20} style={{ marginRight: 'var(--space-2)' }} />
+                            Application Prédictive
+                        </Button>
+
+                        <Button
+                            variant="secondary"
+                            size="lg"
+                            onClick={() => window.location.href = '/chatbot'}
+                            style={{
+                                background: 'linear-gradient(135deg, var(--primary-500), var(--primary-600))',
+                                boxShadow: 'var(--shadow-md)'
+                            }}
+                        >
+                            <MessageSquare size={20} style={{ marginRight: 'var(--space-2)' }} />
+                            Assistant Chatbot AI
+                        </Button>
+                    </div>
                 </div>
 
                 {/* Doctor Stats & Tools */}

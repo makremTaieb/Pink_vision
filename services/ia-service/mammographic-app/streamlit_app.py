@@ -190,6 +190,38 @@ with st.sidebar:
     st.image("https://cdn-icons-png.flaticon.com/512/2864/2864350.png", width=80)
     st.title("MammoScan AI")
     st.info("Système expert multimodal combinant l'analyse d'images par Deep Learning et les données cliniques pour un dépistage précis du cancer du sein.")
+    
+    st.divider()
+    
+    # Intégration du Chatbot Assistant dans l'application prédictive
+    st.subheader("💬 Assistant AI PinkVision")
+    with st.expander("Ouvrir l'assistant", expanded=False):
+        st.markdown('<div style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">Posez vos questions sur le diagnostic ou le protocole.</div>', unsafe_allow_html=True)
+        
+        if "chat_history" not in st.session_state:
+            st.session_state.chat_history = []
+
+        # Affichage de l'historique simplifié
+        for msg in st.session_state.chat_history:
+            role = "USER" if msg["is_user"] else "BOT"
+            color = "#be185d" if msg["is_user"] else "#475569"
+            st.markdown(f"**{role}:** {msg['text']}")
+
+        user_input = st.text_input("Votre question...", key="chat_input")
+        if st.button("Envoyer", key="send_chat"):
+            if user_input:
+                st.session_state.chat_history.append({"text": user_input, "is_user": True})
+                try:
+                    chat_response = requests.post("http://localhost:8000/chat", json={"message": user_input})
+                    if chat_response.status_code == 200:
+                        ans = chat_response.json().get("answer", "Pas de réponse.")
+                        st.session_state.chat_history.append({"text": ans, "is_user": False})
+                    else:
+                        st.error("L'assistant est indisponible.")
+                except Exception as e:
+                    st.error("Erreur de connexion à l'assistant.")
+                st.rerun()
+
     st.divider()
     st.caption("Version du modèle: v1.0.0")
     st.caption("Développé par Antigravity Medical")
