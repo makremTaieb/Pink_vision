@@ -1,4 +1,6 @@
 using System;
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
 using PatientService.Domain.Exceptions;
 using PatientService.Domain.ValueObjects;
 
@@ -6,13 +8,15 @@ namespace PatientService.Domain.Entities;
 
 public class Patient
 {
-    public Guid Id { get; private set; }
-    public string FirstName { get; private set; }
-    public string LastName { get; private set; }
+    [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string Id { get; private set; } = string.Empty;
+    public string FirstName { get; private set; } = string.Empty;
+    public string LastName { get; private set; } = string.Empty;
     public DateTime DateOfBirth { get; private set; }
-    public string Gender { get; private set; }
-    public ContactInfo ContactInfo { get; private set; }
-    public string UserId { get; private set; } // Reference to Auth User (Identity)
+    public string Gender { get; private set; } = string.Empty;
+    public ContactInfo ContactInfo { get; private set; } = null!;
+    public string UserId { get; private set; } = string.Empty; // Reference to Auth User (Identity)
 
     // Constructor for EF Core
     private Patient() { }

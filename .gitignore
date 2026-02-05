@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.log
+
+# Node
+node_modules/
+
+# .NET
+bin/
+obj/
+
+# Environments
+.env
+
+# IA / Vector DB / Cache
+*.sqlite3
+*.bin
+chroma_db/
+
+# Logs
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
